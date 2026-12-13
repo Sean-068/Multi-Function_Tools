@@ -1,5 +1,13 @@
 # 多功能工具箱 / Toolbox
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+> 仓库：<https://github.com/Sean-068/Multi-Function_Tools> ·
+> 配套 DSH 插件：<https://github.com/Sean-068/dsh-rk-Workbench>
+
+> 本地运行的多功能工具站：视频解析下载 + 电路元器件封装生成 + 瑞芯微 AI 工作台入口。
+> 纯 FastAPI + 原生前端，零构建、零数据库、零云服务。
+
 一个本地运行的多功能工具站，目前包含两个完整工具 + 一个外部插件入口：
 
 | 工具 | 能力 |
@@ -88,13 +96,15 @@ app/
         dxf.py              DXF R12（通用兜底）
         csv_table.py        焊盘 CSV + 参数说明 Markdown
   web/                      前端（无构建）
-plugins/
-  dsh-rk-workbench/         独立的 DSH 插件工程（Node/ESM，MIT，见其 README）
-    lib/soc.js              SoC 单一源：RK3568 / RK3506J / RK3576 / RK3588
 docs/                       设计文档、排查手册、验证矩阵、路线图
 tests/                       unittest 测试 + 规格书样张生成脚本
 data/                       运行时数据（上传文档、导出包）—— 不入库
 ```
+
+> **关于 `plugins/dsh-rk-workbench/`**：DSH 插件是**独立仓库**，不在本仓库内。
+> 见 [dsh-rk-Workbench](https://github.com/Sean-068/dsh-rk-Workbench)。
+> 本仓库的「RK 工作台」页面只做入口级集成（只读探测本机状态 + 复制安装命令 + 跳转），
+> 不启动、不执行 DSH 或 npm。
 
 ---
 
@@ -118,5 +128,17 @@ data/                       运行时数据（上传文档、导出包）—— 
 - `docs/verification.md` —— 验证矩阵（哪些是真的验证过的）
 - `docs/roadmap.md` —— 后续规划
 - `docs/lynx-research.md` —— **LYNX / `dsh-lynx-releases` 调研**：它是什么、视频演示拆解、能否接入本工具箱
+- `docs/toolbox-user-guide.md` —— **使用说明**：三个页面怎么用 + DSH 插件安装/使用/联动
+- `docs/dsh-plugin-development.md` —— DSH 插件的开发过程与踩坑记录
+- `docs/dsh-plugin-video-script.md` —— DSH 插件介绍视频分镜剧本
 - `DECISIONS.md` —— 关键技术决策记录（ADR）
 - `CHANGELOG.md` —— 变更日志
+
+---
+
+## 许可
+
+本项目为 MIT License，详见 [LICENSE](LICENSE)。
+
+> 第三方组件说明：`xterm.js`、`rkdeveloptool`、`upgrade_tool` 等不随本仓库分发；
+> 「RK 工作台」DSH 插件是独立 MIT 仓库，见 [dsh-rk-Workbench](https://github.com/Sean-068/dsh-rk-Workbench)。
