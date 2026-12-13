@@ -1,0 +1,35 @@
+# 运行时数据(上传文档 / 导出包 / 截图 / Cookie)不入库
+data/
+server.log
+tmp_*.json
+tmp_*.txt
+
+# 非代码资源(参考视频 / 临时产物)不入库
+*.mp4
+tmp_*/
+
+# WorkBuddy 项目数据(不入库)
+.workbuddy/
+
+# DSH 插件单独建仓库, 不重复入库
+plugins/
+
+# Node (DSH 插件的 dev 依赖与打包产物, 不入库)
+node_modules/
+*.tgz
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# 生成的规格书样张(可随时用脚本重建, 但保留也无害)
+tests/fixtures/*.pdf

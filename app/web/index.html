@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>多功能工具箱</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/static/css/app.css" />
+</head>
+<body>
+<!-- file:// 打开时的兜底提示：必须内联，因为此时 /static/* 也加载不到 -->
+<div id="fileWarn" style="display:none;position:fixed;inset:0;z-index:999;flex-direction:column;
+     align-items:center;justify-content:center;gap:10px;background:#f4f6f9;padding:40px;text-align:center;
+     font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Microsoft YaHei',sans-serif">
+  <h2 style="margin:0;font-size:19px;color:#1e2733">请不要直接打开 index.html</h2>
+  <p style="margin:0;max-width:580px;color:#47556a;font-size:13.5px;line-height:1.7">
+    这个页面需要本地后端服务。请回到项目目录运行 <code style="background:#e8ebf1;padding:1px 6px;border-radius:4px">python run.py</code>
+    （或双击 <code style="background:#e8ebf1;padding:1px 6px;border-radius:4px">run.bat</code>），
+    然后在浏览器访问 <code style="background:#e8ebf1;padding:1px 6px;border-radius:4px">http://127.0.0.1:8766</code>。
+  </p>
+</div>
+<script>
+  if (location.protocol === "file:") {
+    document.getElementById("fileWarn").style.display = "flex";
+    var sh = document.querySelector(".shell");
+    if (sh) sh.style.display = "none";
+  }
+</script>
+
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a4.5 4.5 0 0 0 6 6l-8.4 8.4a2.1 2.1 0 0 1-3-3L17.7 9.3" />
+          <path d="M4 8V4h4M4 16v4h4" />
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">多功能工具箱</div>
+        <div class="brand-sub">Toolbox · 本地运行</div>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <button class="nav-item is-active" data-page="video">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5" width="19" height="14" rx="3" />
+            <path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <span>
+          <b>视频解析助手</b>
+          <em>抖音 / 小红书 / B站</em>
+        </span>
+      </button>
+      <button class="nav-item" data-page="footprint">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="6.5" y="6.5" width="11" height="11" rx="1.5" />
+            <path d="M9 2.5v4M15 2.5v4M9 17.5v4M15 17.5v4M2.5 9h4M2.5 15h4M17.5 9h4M17.5 15h4" />
+          </svg>
+        </span>
+        <span>
+          <b>封装助手</b>
+          <em>Altium / Allegro / 3D</em>
+        </span>
+      </button>
+      <button class="nav-item" data-page="rk">
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round" stroke-linejoin="round">
+            <rect x="5" y="5" width="14" height="14" rx="2" />
+            <path d="M9 2.5v2.5M15 2.5v2.5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5" />
+          </svg>
+        </span>
+        <span>
+          <b>RK 工作台</b>
+          <em>DSH 插件 · 入口 <span style="color:var(--warn)">!</span></em>
+        </span>
+      </button>
+      <button class="nav-item nav-soon" disabled>
+        <span class="nav-ico">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"
+               stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+        </span>
+        <span><b>更多工具</b><em>预留插槽</em></span>
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div id="envStatus" class="env-status">
+        <span class="dot"></span><span class="env-text">正在检查环境…</span>
+      </div>
+      <div class="side-note">
+        数据与文件均保存在本机 <code>data/</code>，不上传云端。
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ============================ 视频 ============================ -->
+    <section class="page is-active" id="page-video">
+      <header class="page-head">
+        <div>
+          <h1>视频解析助手</h1>
+          <p>粘贴抖音 / 小红书 / B站的链接或整段分享文案，解析出可下载的直链，并可选做内容总结。</p>
+        </div>
+        <div class="badge-row">
+          <span class="tag">B站</span><span class="tag">抖音</span><span class="tag">小红书</span><span class="tag">直链</span>
+        </div>
+      </header>
+
+      <div class="card input-card">
+        <div class="field-row">
+          <input id="videoUrl" class="input" type="text" spellcheck="false"
+                 placeholder="例如：https://v.douyin.com/xxxxxxx/  或  https://www.bilibili.com/video/BV1xx411c7mD" />
+          <button id="parseBtn" class="btn btn-primary">
+            <span class="btn-label">解析</span>
+          </button>
+        </div>
+        <div class="hint-row">
+          <span class="hint">支持直接粘贴 App 分享文案，会自动提取其中链接</span>
+          <span class="hint-sep">·</span>
+          <span class="hint">Ctrl / ⌘ + Enter 快速解析</span>
+          <span id="parseTimer" class="hint parse-timer hidden"></span>
+        </div>
+        <div id="videoError" class="alert hidden"></div>
+      </div>
+
+      <div id="videoIntro" class="card intro-card">
+        <h3 class="card-title">支持范围与使用要点</h3>
+        <div class="steps">
+          <div class="step">
+            <span class="step-n">1</span>
+            <div><b>粘贴链接</b><p>B站（含 b23.tv 短链）、抖音（含 v.douyin.com 短链）、小红书、直链 mp4。App 分享文案可整段粘贴。</p></div>
+          </div>
+          <div class="step">
+            <span class="step-n">2</span>
+            <div><b>选择流下载</b><p>直链由后端代理转发（带 Referer/UA），浏览器可直接下；MP4 合一版优先，DASH 分离流无音轨。</p></div>
+          </div>
+          <div class="step">
+            <span class="step-n">3</span>
+            <div><b>生成摘要</b><p>有字幕用字幕、无字幕用简介；配置了 compatible 大模型走 LLM，否则用本地抽取式摘要。</p></div>
+          </div>
+        </div>
+        <p class="legal">仅限个人学习与研究使用，请遵守各平台用户协议与著作权法，不要二次传播他人作品。</p>
+      </div>
+
+      <div id="videoResult" class="hidden">
+        <div id="videoWarn" class="warn-list page-warn"></div>
+        <div class="grid-2">
+          <div class="card media-card">
+            <div id="videoPlayer" class="player"></div>
+            <div class="media-meta">
+              <img id="vCover" class="cover" alt="" />
+              <div class="media-text">
+                <div id="vPlatform" class="kicker"></div>
+                <h2 id="vTitle" class="media-title"></h2>
+                <div id="vAuthor" class="media-author"></div>
+                <div id="vStats" class="stat-row"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="tabs">
+              <button class="tab is-active" data-tab="download">下载</button>
+              <button class="tab" data-tab="summary">内容总结</button>
+              <button class="tab" data-tab="detail">原始信息</button>
+            </div>
+
+            <div class="tab-pane is-active" data-pane="download">
+              <div id="variantList" class="variant-list"></div>
+              <div id="downloadNote" class="note"></div>
+            </div>
+
+            <div class="tab-pane" data-pane="summary">
+              <div class="sum-head">
+                <button id="sumBtn" class="btn btn-primary btn-sm">生成总结</button>
+                <select id="sumStyle" class="select select-sm">
+                  <option value="brief">简明版</option>
+                  <option value="detailed">详细版</option>
+                </select>
+                <span id="sumEngine" class="engine"></span>
+              </div>
+              <div id="sumBody" class="sum-body">
+                <p class="placeholder">点击「生成总结」。有字幕时依据字幕，无字幕时依据简介；未配置大模型会使用本地摘要。</p>
+              </div>
+            </div>
+
+            <div class="tab-pane" data-pane="detail">
+              <dl id="detailList" class="detail-list"></dl>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="imgsWrap" class="card hidden">
+        <h3 class="card-title">图文内容</h3>
+        <div id="imgGrid" class="img-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============================ 封装 ============================ -->
+    <section class="page" id="page-footprint">
+      <header class="page-head">
+        <div>
+          <h1>电路元器件封装助手</h1>
+          <p>导入器件规格书（PDF）或封装截图 → 确认尺寸 → 一键生成 Altium / Allegro / KiCad 封装与 3D 模型。</p>
+        </div>
+        <div class="badge-row">
+          <span class="tag">.PcbLib 脚本</span><span class="tag">Allegro padstack</span>
+          <span class="tag">.kicad_mod</span><span class="tag">STEP 3D</span>
+        </div>
+      </header>
+
+      <div class="fp-layout">
+        <!-- 左：来源 -->
+        <div class="card fp-source">
+          <h3 class="card-title">1 · 规格书 / 截图</h3>
+          <label id="dropZone" class="dropzone" for="fileInput">
+            <input id="fileInput" type="file" accept=".pdf,image/*" hidden />
+            <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4M7 9l5-5 5 5" /><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+            </svg>
+            <b>拖入 PDF 或图片，或点击选择</b>
+            <span>自动定位封装页 / 尺寸表 · 不联网解析</span>
+          </label>
+
+          <div id="docInfo" class="doc-info hidden"></div>
+          <div id="pageTabs" class="page-tabs"></div>
+          <div id="pageViewer" class="page-viewer hidden">
+            <img id="pageImg" alt="规格书页面" />
+            <div class="page-tools">
+              <button class="mini" id="zoomOut">−</button>
+              <span id="zoomVal">100%</span>
+              <button class="mini" id="zoomIn">＋</button>
+              <a class="mini" id="pageOpen" target="_blank" rel="noopener">新窗口</a>
+            </div>
+          </div>
+          <div id="snippets" class="snippets"></div>
+        </div>
+
+        <!-- 中：参数 -->
+        <div class="card fp-form">
+          <h3 class="card-title">2 · 参数确认</h3>
+          <div class="form-row">
+            <label class="lbl">封装族</label>
+            <select id="familySel" class="select"></select>
+          </div>
+          <div id="presetRow" class="preset-row"></div>
+          <div id="fieldGrid" class="field-grid"></div>
+          <div class="form-actions">
+            <button id="previewBtn" class="btn btn-ghost">实时预览</button>
+            <button id="genBtn" class="btn btn-primary">生成封装包</button>
+          </div>
+          <div id="fpError" class="alert hidden"></div>
+        </div>
+
+        <!-- 右：预览与产物 -->
+        <div class="card fp-preview">
+          <h3 class="card-title">3 · 预览与导出</h3>
+          <div id="fpPreview" class="preview-box">
+            <p class="placeholder">选择封装族并确认尺寸后，这里会显示焊盘/丝印/庭院预览。</p>
+          </div>
+          <div id="fpSummary" class="fp-summary"></div>
+          <div id="fpChecks" class="checks"></div>
+          <div id="fpFiles" class="file-list"></div>
+          <div id="fpWarn" class="warn-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ RK 工作台（入口级集成） ============================ -->
+    <section class="page" id="page-rk">
+      <header class="page-head">
+        <div>
+          <h1>RK 工作台 · 入口</h1>
+          <p>自研 DSH 插件 <code>dsh-rk-workbench</code> 的启动台：查看本机环境、复制安装命令、跳转 DeepSeek Harness。插件本身在 Harness 里运行，这里不执行它。</p>
+        </div>
+        <div class="badge-row">
+          <span class="tag">RK3568</span><span class="tag">RK3506J</span>
+          <span class="tag">RK3576</span><span class="tag">RK3588</span>
+          <span class="tag">DSH 插件</span>
+        </div>
+      </header>
+
+      <div class="card input-card">
+        <div class="field-row">
+          <input id="rkCmd" class="input" type="text" spellcheck="false" readonly />
+          <button id="rkCopy" class="btn btn-primary"><span class="btn-label">复制命令</span></button>
+        </div>
+        <div class="hint-row">
+          <span class="hint">在项目根目录执行；找不到 dsh 时改用 <code>npx @deepseek-ai/dsh</code></span>
+          <span class="hint-sep">·</span>
+          <button id="rkOpen" class="btn btn-ghost btn-sm">打开 DSH Web</button>
+          <button id="rkRefresh" class="btn btn-ghost btn-sm">刷新状态</button>
+        </div>
+        <div id="rkError" class="alert hidden"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 class="card-title">本机状态 <span class="kicker" id="rkVersion"></span></h3>
+          <div id="rkChecks" class="checks"><p class="placeholder">正在检查…</p></div>
+          <div id="rkSocs" class="preset-row"></div>
+          <div id="rkNote" class="note"></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">六大能力（Rockchip 版）</h3>
+          <div id="rkCaps" class="steps"></div>
+          <div id="rkWarn" class="warn-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/video.js"></script>
+<script src="/static/js/footprint.js"></script>
+<script src="/static/js/rk.js"></script>
+</body>
+</html>
